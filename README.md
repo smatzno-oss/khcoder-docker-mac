@@ -57,5 +57,5 @@ cd khcoder-docker-mac
 * **MeCab設定ファイル (`/etc/mecabrc`):**
   ```ini
   dicdir = /usr/lib/x86_64-linux-gnu/mecab/dic/mecab-ipadic-neologd
-userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic
+  userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic
 ```
