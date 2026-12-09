@@ -14,7 +14,7 @@ RUN apt-get install -y x11-apps \
       libcurl4-openssl-dev libssl-dev \
       libfontconfig1-dev \
       libnode-dev libmagick++-dev libharfbuzz-dev libfribidi-dev \
-      mecab mecab-ipadic-utf8 \
+      mecab mecab-ipadic-utf8 libmecab-dev \
       make \
       cpanminus \
       fonts-ipafont-gothic             \
@@ -92,6 +92,7 @@ RUN apt-get install -y x11-apps \
       imagemagick \
       libimage-magick-perl \
       vim-nox \
+      git curl xz-utils file sudo \
     && apt-get clean \
     && rm -rf /var/cache/apt/archives/* \
     && rm -rf /var/lib/apt/lists/*
@@ -110,9 +111,16 @@ RUN Rscript -e 'install.packages("http://cran.r-project.org/src/contrib/Archive/
 
 COPY entrypoint.sh /
 
-# 医療用カスタム辞書（3種）のコピーと mecabrc への登録
+# mecab-ipadic-neologd のクローンとインストール（-y で確認スキップ、-n で最新辞書取得）
+RUN git clone --depth 1 https://github.com/neologd/mecab-ipadic-neologd.git /tmp/mecab-ipadic-neologd \
+    && /tmp/mecab-ipadic-neologd/bin/install-mecab-ipadic-neologd -n -y \
+    && rm -rf /tmp/mecab-ipadic-neologd
+
+# 医療用カスタム辞書（3種）のコピーと mecabrc への登録（dicdir も NEologd に変更）
 COPY medicaldics /usr/local/share/mecab/dic/medicaldics
-RUN for f in $(find / -name "mecabrc" 2>/dev/null); do \
+RUN NEOLOGD_DIR=$(mecab-config --dicdir)/mecab-ipadic-neologd && \
+    for f in $(find / -name "mecabrc" 2>/dev/null); do \
+      sed -i "s|^dicdir[[:space:]]*=.*|dicdir = ${NEOLOGD_DIR}|" "$f" && \
       sed -i '/^userdic[[:space:]]*=/d' "$f" && \
       echo "userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic" >> "$f"; \
     done
