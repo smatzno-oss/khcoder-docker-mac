@@ -34,6 +34,8 @@ KH Coder 3 を macOS（Docker）環境で安定して動作させるための実
 ```bash
 git clone --recursive https://github.com/smatzno-oss/khcoder-docker-mac.git
 cd khcoder-docker-mac
+```
+---
 
 ## カスタム辞書（NEologd + 医療用ユーザー辞書）の組み込み
 
@@ -55,4 +57,5 @@ cd khcoder-docker-mac
 * **MeCab設定ファイル (`/etc/mecabrc`):**
   ```ini
   dicdir = /usr/lib/x86_64-linux-gnu/mecab/dic/mecab-ipadic-neologd
-  userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic
+userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic
+```
