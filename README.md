@@ -32,5 +32,27 @@ KH Coder 3 を macOS（Docker）環境で安定して動作させるための実
 
 ### 2. リポジトリのクローン（サブモジュール含む）
 ```bash
-git clone --recursive [https://github.com/smatzno-oss/NL2E.git](https://github.com/smatzno-oss/NL2E.git)
-cd NL2E
+git clone --recursive https://github.com/smatzno-oss/khcoder-docker-mac.git
+cd khcoder-docker-mac
+
+## カスタム辞書（NEologd + 医療用ユーザー辞書）の組み込み
+
+本環境の MeCab には、システム辞書として **`mecab-ipadic-neologd`** を、ユーザー辞書（`userdic`）として以下の **医療用カスタム辞書3種** を組み込んでいます。
+
+* **組み込み済み辞書一覧**
+  * **システム辞書 (`dicdir`):** `mecab-ipadic-neologd`（新語・固有名詞対応）
+  * **ユーザー辞書 (`userdic`):**
+    * `comejisyo_kh.dic`（ComeJisyo / 医学用語辞書）
+    * `hyakuyaku_kh.dic`（百薬辞書 / 医薬品名辞書）
+    * `manbyo_kh.dic`（万病辞書 / 病名・症状辞書）
+
+### 3. ファイル構成と配置先
+
+ホスト側（Mac）のボリュームマウントによる上書きを防ぐため、辞書ファイルはイメージ内の `/usr/local/share/mecab/dic/medicaldics/` に配置しています。
+
+* **リポジトリ内の配置:** `Docker/nl2e/medicaldics/` 配下に上記3つの `.dic` ファイルを格納
+* **コンテナ内の配置:** `/usr/local/share/mecab/dic/medicaldics/`
+* **MeCab設定ファイル (`/etc/mecabrc`):**
+  ```ini
+  dicdir = /usr/lib/x86_64-linux-gnu/mecab/dic/mecab-ipadic-neologd
+  userdic = /usr/local/share/mecab/dic/medicaldics/comejisyo_kh.dic,/usr/local/share/mecab/dic/medicaldics/hyakuyaku_kh.dic,/usr/local/share/mecab/dic/medicaldics/manbyo_kh.dic
